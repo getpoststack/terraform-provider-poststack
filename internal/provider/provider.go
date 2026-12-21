@@ -2,8 +2,8 @@
 //
 // The provider exposes three resources today: poststack_domain,
 // poststack_api_key, and poststack_webhook. All three are thin wrappers
-// around the corresponding /api endpoints, authenticated with a bearer
-// token configured at the provider level.
+// around the corresponding public API endpoints (https://poststack.dev/openapi.json),
+// authenticated with a bearer token configured at the provider level.
 package provider
 
 import (
@@ -44,15 +44,16 @@ func (p *PostStackProvider) Metadata(_ context.Context, _ provider.MetadataReque
 
 func (p *PostStackProvider) Schema(_ context.Context, _ provider.SchemaRequest, resp *provider.SchemaResponse) {
 	resp.Schema = schema.Schema{
+		Description: "Manage PostStack sending domains, API keys and webhook subscriptions. PostStack is an EU-hosted email platform: https://poststack.dev.",
 		Attributes: map[string]schema.Attribute{
 			"api_key": schema.StringAttribute{
 				Optional:    true,
 				Sensitive:   true,
-				Description: "PostStack API key. May also be set via the POSTSTACK_API_KEY environment variable.",
+				Description: "PostStack API key. May also be set via the `POSTSTACK_API_KEY` environment variable. Managing API keys requires a `full_access` key.",
 			},
 			"base_url": schema.StringAttribute{
 				Optional:    true,
-				Description: "PostStack API base URL. Defaults to https://api.poststack.dev.",
+				Description: "PostStack API base URL. May also be set via `POSTSTACK_BASE_URL`. Defaults to `https://api.poststack.dev`.",
 			},
 		},
 	}
@@ -86,7 +87,7 @@ func (p *PostStackProvider) Configure(ctx context.Context, req provider.Configur
 		baseURL = data.BaseURL.ValueString()
 	}
 
-	client := NewClient(apiKey, baseURL)
+	client := NewClient(apiKey, baseURL, p.version)
 	resp.DataSourceData = client
 	resp.ResourceData = client
 }

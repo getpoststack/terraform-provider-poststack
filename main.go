@@ -6,6 +6,9 @@
 // internal/provider.
 package main
 
+// Regenerate the Registry docs in docs/ from the schema and examples/:
+//go:generate go run github.com/hashicorp/terraform-plugin-docs/cmd/tfplugindocs@v0.25.0 generate --provider-name poststack
+
 import (
 	"context"
 	"flag"

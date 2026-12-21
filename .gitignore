@@ -1,4 +1,4 @@
-terraform-provider-poststack
+/terraform-provider-poststack
 *.test
 *.out
 coverage.txt

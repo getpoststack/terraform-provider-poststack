@@ -2,13 +2,14 @@ terraform {
   required_providers {
     poststack = {
       source  = "getpoststack/poststack"
-      version = "~> 0.1"
+      version = "~> 0.1.1"
     }
   }
 }
 
 provider "poststack" {
-  # Or set POSTSTACK_API_KEY in the environment.
+  # Or set POSTSTACK_API_KEY in the environment. Managing API keys
+  # requires a full_access key.
   api_key = var.poststack_api_key
 }
 
@@ -31,6 +32,16 @@ resource "poststack_api_key" "ci" {
 resource "poststack_webhook" "events" {
   url    = "https://hooks.example.com/poststack"
   events = ["email.delivered", "email.bounced", "contact.created"]
+}
+
+# Feed these into your DNS provider's records.
+output "dns_records" {
+  value = poststack_domain.marketing.dns_records
+}
+
+output "ci_api_key" {
+  value     = poststack_api_key.ci.key
+  sensitive = true
 }
 
 output "webhook_secret" {
