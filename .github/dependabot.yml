@@ -1,0 +1,25 @@
+# Weekly PRs for the Go modules and the pinned GitHub Actions, so security
+# fixes reach a release without anyone having to remember. Every update
+# goes through test.yml before it can be merged. The cooldown holds a new
+# version back for a week: hijacked releases are usually caught and pulled
+# within days, so we never take one on the day it is published.
+version: 2
+updates:
+    - package-ecosystem: gomod
+      directory: /
+      schedule:
+          interval: weekly
+      cooldown:
+          default-days: 7
+      groups:
+          go-modules:
+              patterns: ['*']
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly
+      cooldown:
+          default-days: 7
+      groups:
+          actions:
+              patterns: ['*']
