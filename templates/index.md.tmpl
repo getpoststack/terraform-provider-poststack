@@ -1,0 +1,24 @@
+---
+page_title: "{{.ProviderShortName}} Provider"
+description: |-
+{{ .Description | plainmarkdown | trimspace | prefixlines "  " }}
+---
+
+# {{.ProviderShortName}} Provider
+
+{{ .Description | trimspace }}
+
+The provider works with both Terraform and OpenTofu. The source address is `getpoststack/poststack` in either tool.
+
+## Example Usage
+
+{{ tffile "examples/provider/provider.tf" }}
+
+Then install the provider:
+
+```shell
+terraform init   # Terraform
+tofu init        # OpenTofu
+```
+
+{{ .SchemaMarkdown | trimspace }}

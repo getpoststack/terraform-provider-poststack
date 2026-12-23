@@ -5,6 +5,9 @@ webhook subscriptions as code — for the
 [EU-hosted, GDPR-compliant email API](https://poststack.dev) that's up to
 75% cheaper than Resend, SendGrid, and Postmark.
 
+Works with both **Terraform** and **OpenTofu**. The source address is
+`getpoststack/poststack` in either tool.
+
 Provider docs: [poststack.dev/integrations](https://poststack.dev/integrations).
 
 ## Resources
@@ -43,6 +46,13 @@ output "dns_records" {
 }
 ```
 
+Then install the provider:
+
+```bash
+terraform init   # Terraform
+tofu init        # OpenTofu
+```
+
 See [`examples/main.tf`](./examples/main.tf) for a fuller example with
 all three resource types. Upgrading from 0.1.0? Read the
 [changelog](./CHANGELOG.md) first.
@@ -73,7 +83,8 @@ Pushing a `v*` tag runs [`.github/workflows/release.yml`](./.github/workflows/re
 [goreleaser](https://goreleaser.com) builds every platform, signs the
 checksums with the namespace's registered GPG key, and publishes a GitHub
 release that the [Terraform Registry](https://registry.terraform.io/providers/getpoststack/poststack)
-picks up.
+and the [OpenTofu Registry](https://search.opentofu.org/provider/getpoststack/poststack/latest)
+pick up.
 
 ## Links
 
